@@ -1,0 +1,8 @@
+pandas
+pytest
+python-dotenv
+streamlit
+altair
+psycopg2-binary
+sqlalchemy
+plotly
