@@ -1,0 +1,5 @@
+- the silver layer should have each column in the right data type.
+- i'm having doubts as to whether to replace some certain coulmns which have only two distinct entries with t/f in the gold layer and reference them in the silver layer
+- i still have to carefully study the data and standardise it. data cleaning will be done and immediately written to the silver layer
+- for the gold layer, a star schema: dim_date, dim_location, dim_road, facts_table and tbd 
+-
