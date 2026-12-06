@@ -7,7 +7,7 @@ sys.path.append(str(ROOT))
 from sqlalchemy import text
 from config.db import get_session
 
-SQL_FILES = ["silver_layer.sql", "silver_load.sql"]
+SQL_FILES = ["silver_ddl.sql", "silver_load.sql"]
 
 session = get_session()
 
