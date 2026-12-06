@@ -86,6 +86,12 @@ CREATE TABLE IF NOT EXISTS gold.fact_accident (
     dq_issue_count   SMALLINT
 );
 
+CREATE TABLE IF NOT EXISTS gold.bridge_accident_factor (
+    incident_id TEXT REFERENCES gold.fact_accident(incident_id),
+    factor_key INT REFERENCES gold.dim_contributing_factor(factor_key),
+    PRIMARY KEY (incident_id, factor_key)
+);
+
 CREATE TABLE IF NOT EXISTS gold.bridge_accident_vehicle (
     incident_id TEXT REFERENCES gold.fact_accident(incident_id),
     vehicle_type_key INT REFERENCES gold.dim_vehicle_type(vehicle_type_key),
