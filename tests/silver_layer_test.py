@@ -95,3 +95,15 @@ def test_row_level_check(session, name, severity, where):
         if bad:
             warnings.warn(f"{name}: {bad} row(s) failed", UserWarning)
         return
+    
+def test_id_unique(session):
+    dupes = session.execute(
+        text(f"SELECT count(*) - count(DISTINCT incident_id) FROM {TABLE}")
+    ).scalar()
+    assert dupes == 0, "duplicate incident_id values found"
+
+
+def test_row_count_matches_bronze(session):
+    silver = session.execute(text(f"SELECT count(*) FROM {TABLE}")).scalar()
+    bronze = session.execute(text("SELECT count(*) FROM bronze.raw_accidents")).scalar()
+    assert silver == bronze, f"silver has {silver} rows, bronze has {bronze}"
