@@ -1,0 +1,34 @@
+CREATE OR REPLACE VIEW gold.v_accident_full AS
+SELECT
+    f.incident_id,
+    d.full_date, d.year, d.quarter, d.month_name, d.day_name, d.is_weekend,
+    f.incident_time, f.hour_of_day, f.period, f.peak,
+    l.region, l.district, l.town,
+    r.road_name, r.road_segment, r.road_type,
+    c.weather_visibility, c.surface_condition, c.lighting,
+    pc.cause_name AS primary_cause,
+    f.speed_related, f.speed_limit_signage_present, f.posted_speed_limit_kmh,
+    f.latitude, f.longitude, f.has_coordinates,
+    f.fatalities, f.serious_injuries, f.minor_injuries, f.persons_involved,
+    f.property_damaged, f.resource_category, f.estimated_damage_ghs,
+    f.dq_issue_count,
+    (SELECT string_agg(cf.factor_name, '; ' ORDER BY cf.factor_name)
+       FROM gold.bridge_accident_factor AS b
+       JOIN gold.dim_contributing_factor AS cf USING (factor_key)
+      WHERE b.incident_id = f.incident_id)  AS contributing_factors,
+    (SELECT string_agg(v.vehicle_type, '; ' ORDER BY v.vehicle_type)
+       FROM gold.bridge_accident_vehicle AS b
+       JOIN gold.dim_vehicle_type AS v USING (vehicle_type_key)
+      WHERE b.incident_id = f.incident_id)  AS vehicle_types,
+    (SELECT string_agg(rd.defect_name, '; ' ORDER BY rd.defect_name)
+       FROM gold.bridge_accident_defect AS b
+       JOIN gold.dim_road_defect AS rd USING (defect_key)
+      WHERE b.incident_id = f.incident_id)  AS road_defects
+FROM gold.fact_accident AS f
+LEFT JOIN gold.dim_date AS d  USING (date_key)
+LEFT JOIN gold.dim_location AS l  USING (location_key)
+LEFT JOIN gold.dim_road AS r  USING (road_key)
+LEFT JOIN gold.dim_conditions AS c  USING (conditions_key)
+LEFT JOIN gold.dim_cause AS pc ON pc.cause_key = f.primary_cause_key;
+
+SELECT * FROM gold.v_accident_full LIMIT 10;
