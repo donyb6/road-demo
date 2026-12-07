@@ -46,3 +46,10 @@ SELECT
     ROUND(AVG(estimated_damage_ghs), 2) AS avg_damage_ghs,
     ROUND(100.0 * SUM(fatalities) / SUM(persons_involved), 1) AS deaths_pct_of_persons
 FROM gold.v_accident_full;
+
+-- accidents and casualties by region
+SELECT region, count(*) AS accidents, sum(fatalities) AS deaths,
+       sum(serious_injuries) AS serious, sum(minor_injuries) AS minor
+FROM gold.v_accident_full
+GROUP BY region
+ORDER BY accidents DESC;
