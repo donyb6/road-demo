@@ -32,3 +32,17 @@ LEFT JOIN gold.dim_conditions AS c  USING (conditions_key)
 LEFT JOIN gold.dim_cause AS pc ON pc.cause_key = f.primary_cause_key;
 
 SELECT * FROM gold.v_accident_full LIMIT 10;
+
+-- overall totals
+SELECT
+    COUNT(*) AS accidents,
+    SUM(fatalities) AS deaths,
+    SUM(serious_injuries) AS serious_injuries,
+    SUM(minor_injuries) AS minor_injuries,
+    SUM(persons_involved) AS persons_involved,
+    COUNT(*) FILTER (WHERE property_damaged) AS accidents_with_damage,
+    COUNT(estimated_damage_ghs) AS damage_cost_recorded,
+    SUM(estimated_damage_ghs) AS total_damage_ghs,
+    ROUND(AVG(estimated_damage_ghs), 2) AS avg_damage_ghs,
+    ROUND(100.0 * SUM(fatalities) / SUM(persons_involved), 1) AS deaths_pct_of_persons
+FROM gold.v_accident_full;
