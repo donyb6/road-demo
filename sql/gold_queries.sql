@@ -48,15 +48,34 @@ SELECT
 FROM gold.v_accident_full;
 
 -- accidents and casualties by region
-SELECT region, count(*) AS accidents, sum(fatalities) AS deaths,
-       sum(serious_injuries) AS serious, sum(minor_injuries) AS minor
+SELECT region, COUNT(*) AS accidents, SUM(fatalities) AS deaths,
+       SUM(serious_injuries) AS serious, SUM(minor_injuries) AS minor
 FROM gold.v_accident_full
 GROUP BY region
 ORDER BY accidents DESC;
 
-
-SELECT road_name, road_segment, count(*) AS accidents, sum(fatalities) AS deaths
+-- top 10 most dangerous road segments
+SELECT road_name, road_segment, COUNT(*) AS accidents, SUM(fatalities) AS deaths
 FROM gold.v_accident_full
 GROUP BY road_name, road_segment
 ORDER BY deaths DESC, accidents DESC
 LIMIT 10;
+
+-- accidents and fatalities by hour of day
+SELECT hour_of_day, COUNT(*) AS accidents, SUM(fatalities) AS deaths
+FROM gold.v_accident_full
+GROUP BY hour_of_day
+ORDER BY hour_of_day;
+
+-- day vs night, peak vs off-peak
+SELECT period, peak, COUNT(*) AS accidents, SUM(fatalities) AS deaths,
+       ROUND(100.0 * SUM(fatalities) / COUNT(*), 1) AS deaths_per_100_accidents
+FROM gold.v_accident_full
+GROUP BY period, peak
+ORDER BY period, peak;
+
+-- weekend vs weekday
+SELECT day_name, is_weekend, COUNT(*) AS accidents, SUM(fatalities) AS deaths
+FROM gold.v_accident_full
+GROUP BY day_name, is_weekend
+ORDER BY accidents DESC;
