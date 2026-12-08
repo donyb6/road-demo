@@ -53,3 +53,10 @@ SELECT region, count(*) AS accidents, sum(fatalities) AS deaths,
 FROM gold.v_accident_full
 GROUP BY region
 ORDER BY accidents DESC;
+
+
+SELECT road_name, road_segment, count(*) AS accidents, sum(fatalities) AS deaths
+FROM gold.v_accident_full
+GROUP BY road_name, road_segment
+ORDER BY deaths DESC, accidents DESC
+LIMIT 10;
