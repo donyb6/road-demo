@@ -92,3 +92,25 @@ SELECT primary_cause, COUNT(*) AS accidents, SUM(fatalities) AS deaths,
 FROM gold.v_accident_full
 GROUP BY primary_cause
 ORDER BY deaths DESC;
+
+-- weather, surface and lighting
+SELECT lighting, surface_condition, COUNT(*) AS accidents, SUM(fatalities) AS deaths
+FROM gold.v_accident_full
+GROUP BY lighting, surface_condition
+ORDER BY accidents DESC;
+
+-- damage cost by road type
+SELECT road_type, COUNT(*) AS accidents,
+       COUNT(estimated_damage_ghs) AS with_cost,
+       SUM(estimated_damage_ghs) AS total_cost,
+       ROUND(AVG(estimated_damage_ghs),2) AS avg_cost
+FROM gold.v_accident_full
+GROUP BY road_type
+ORDER BY total_cost DESC NULLS LAST;
+
+-- speed related accidents
+SELECT speed_related, speed_limit_signage_present,
+       COUNT(*) AS accidents, SUM(fatalities) AS deaths
+FROM gold.v_accident_full
+GROUP BY speed_related, speed_limit_signage_present
+ORDER BY accidents DESC;
