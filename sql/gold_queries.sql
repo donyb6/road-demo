@@ -79,3 +79,16 @@ SELECT day_name, is_weekend, COUNT(*) AS accidents, SUM(fatalities) AS deaths
 FROM gold.v_accident_full
 GROUP BY day_name, is_weekend
 ORDER BY accidents DESC;
+
+-- accidents per month and year
+SELECT year, quarter, COUNT(*) AS accidents, COUNT(fatalities) AS deaths
+FROM gold.v_accident_full
+GROUP BY year, quarter
+ORDER BY year, quarter;
+
+-- primary cause ranked by deadliness
+SELECT primary_cause, COUNT(*) AS accidents, SUM(fatalities) AS deaths,
+       ROUND(100.0 * SUM(fatalities) / COUNT(*), 1) AS deaths_per_100_accidents
+FROM gold.v_accident_full
+GROUP BY primary_cause
+ORDER BY deaths DESC;
