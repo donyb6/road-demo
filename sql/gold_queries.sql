@@ -114,3 +114,39 @@ SELECT speed_related, speed_limit_signage_present,
 FROM gold.v_accident_full
 GROUP BY speed_related, speed_limit_signage_present
 ORDER BY accidents DESC;
+
+-- accidents by vehicle types
+SELECT v.vehicle_type, COUNT(DISTINCT b.incident_id) AS accidents
+FROM gold.bridge_accident_vehicle AS b
+JOIN gold.dim_vehicle_type AS v USING (vehicle_type_key)
+GROUP BY v.vehicle_type
+ORDER BY accidents DESC;
+
+-- accidents by contributing factors
+SELECT cf.factor_name, COUNT(DISTINCT b.incident_id) AS accidents
+FROM gold.bridge_accident_factor AS b
+JOIN gold.dim_contributing_factor AS cf USING (factor_key)
+GROUP BY cf.factor_name
+ORDER BY accidents DESC;
+
+-- accidents by road defects
+SELECT rd.defect_name, COUNT(DISTINCT b.incident_id) AS accidents
+FROM gold.bridge_accident_defect AS b
+JOIN gold.dim_road_defect AS rd USING (defect_key)
+GROUP BY rd.defect_name
+ORDER BY accidents DESC;
+
+-- Deaths by vehicle type (no double counting)
+SELECT v.vehicle_type,
+       COUNT(*) AS accidents_involving,
+       SUM(f.fatalities) AS deaths_in_accidents
+FROM gold.fact_accident AS f
+JOIN gold.bridge_accident_vehicle AS b USING (incident_id)
+JOIN gold.dim_vehicle_type AS v USING (vehicle_type_key)
+GROUP BY v.vehicle_type
+ORDER BY deaths_in_accidents DESC;
+
+-- map data
+SELECT incident_id, latitude, longitude, primary_cause, fatalities
+FROM gold.v_accident_full
+WHERE has_coordinates;
