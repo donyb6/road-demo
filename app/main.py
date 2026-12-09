@@ -24,7 +24,7 @@ def run(sql: str, regions: tuple = ()) -> pd.DataFrame:
 
 # header and filter
 st.title("🚦 Ghana Road Accidents Dashboard")
-st.caption("Synthetic data. Medallion pipeline: bronze → silver → gold.")
+st.caption("Made with synthetic data.")
 
 SELECT_ALL = "Select all"
 
