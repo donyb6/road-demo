@@ -78,10 +78,12 @@ with t_overview:
     left, right = st.columns(2)
     with left:
         st.subheader("Accidents by region")
-        st.bar_chart(run(q.BY_REGION).set_index("region")["accidents"])
+        region_data = run(q.BY_REGION)
+        st.bar_chart(region_data, x="region", y="accidents", color="region")
     with right:
         st.subheader("Accidents by vehicle type")
-        st.bar_chart(run(q.BY_VEHICLE, region).set_index("vehicle_type")["accidents"])
+        vehicle_data = run(q.BY_VEHICLE, region)
+        st.bar_chart(vehicle_data, x="vehicle_type", y="accidents", color="vehicle_type")
 
 with t_when:
     left, right = st.columns(2)
